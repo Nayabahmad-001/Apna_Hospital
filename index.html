@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Hospital - Care You Can Trust</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .logo p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            font-size: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            padding: 5px 10px;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #003366;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn:hover {
+            background-color: #004080;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: #003366;
+        }
+
+        /* Services Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 32px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Doctors Section */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .doctor-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .doctor-card:hover .doctor-image img {
+            transform: scale(1.1);
+        }
+
+        .doctor-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .doctor-info h3 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .doctor-info .specialty {
+            color: #003366;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .doctor-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .book-btn {
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .book-btn:hover {
+            background-color: #004080;
+        }
+
+        /* Appointment Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #003366;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn {
+            background-color: #003366;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background-color: #004080;
+        }
+
+        .close-btn {
+            background-color: #ddd;
+            color: #333;
+        }
+
+        .close-btn:hover {
+            background-color: #ccc;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .patient-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .patient-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .patient-location {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #003366 0%, #002244 100%);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .btn {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Apna Hospital</h1>
+                    <p>Care You Can Trust Since 1995</p>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i>📞</i>
+                        <span>Emergency: 108</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>⏰</i>
+                        <span>24/7 Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#appointments">Appointments</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Your Health Is Our Priority</h2>
+                <p>24/7 Emergency Services | World-Class Doctors | Advanced Technology</p>
+                <a href="#appointments" class="btn">Book Appointment</a>
+                <a href="#services" class="btn btn-outline">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Comprehensive healthcare services tailored to your needs</p>
+            <div class="services-grid">
+                <div class="service-card" onclick="bookService('Emergency Care')">
+                    <div class="service-icon">🚑</div>
+                    <h3>Emergency Care</h3>
+                    <p>24/7 emergency services with rapid response team and advanced life support.</p>
+                </div>
+                <div class="service-card" onclick="bookService('Cardiology')">
+                    <div class="service-icon">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p>Complete heart care with modern diagnostic and treatment facilities.</p>
+                </div>
+                <div class="service-card" onclick="bookService('Neurology')">
+                    <div class="service-icon">🧠</div>
+                    <h3>Neurology</h3>
+                    <p>Expert care for brain and nervous system disorders.</p>
+                </div>
+                <div class="service-card" onclick="bookService('Pediatrics')">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Specialized healthcare for children from birth to adolescence.</p>
+                </div>
+                <div class="service-card" onclick="bookService('Orthopedics')">
+                    <div class="service-icon">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p>Comprehensive treatment for bone, joint, and muscle conditions.</p>
+                </div>
+                <div class="service-card" onclick="bookService('Laboratory')">
+                    <div class="service-icon">🔬</div>
+                    <h3>Laboratory</h3>
+                    <p>State-of-the-art diagnostic laboratory with accurate results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Specialists</h2>
+            <p class="section-subtitle">Experienced doctors dedicated to your health</p>
+            <div class="doctors-grid" id="doctorsList">
+                <!-- Doctors will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">Patient Stories</h2>
+            <p class="section-subtitle">What our patients say about us</p>
+            <div class="testimonials-grid" id="testimonialsList">
+                <!-- Testimonials will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Apna Hospital</h3>
+                    <p>Providing quality healthcare with compassion and excellence since 1995.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#doctors">Doctors</a></li>
+                        <li><a href="#appointments">Appointments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📍 123 Medical Street</li>
+                        <li>📞 +91 9708637428</li>
+                        <li>📧 nayab.ahmad7987@gmail.com</li>
+                        <li>🕒 Open 24/7</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Apna Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Appointment Modal -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Book Appointment</h2>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label for="patientName">Full Name</label>
+                    <input type="text" id="patientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="patientEmail">Email</label>
+                    <input type="email" id="patientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="patientPhone">Phone Number</label>
+                    <input type="tel" id="patientPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="doctorSelect">Select Doctor</label>
+                    <select id="doctorSelect" required>
+                        <option value="">Choose a doctor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Preferred Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime">Preferred Time</label>
+                    <select id="appointmentTime" required>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="symptoms">Symptoms/Reason</label>
+                    <textarea id="symptoms" rows="3"></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="submit-btn">Book Appointment</button>
+                    <button type="button" class="close-btn" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Doctors data
+        const doctors = [
+            {
+                name: "Dr. fazlul haque",
+                specialty: "Cardiologist",
+                experience: "15+ years",
+                image: "fazlul.jpg",
+                available: true
+            },
+            {
+                name: "Dr. santosh kumar",
+                specialty: "Neurologist",
+                experience: "12+ years",
+                image: "santosh.jpeg",
+                available: true
+            },
+            {
+                name: "Dr. divyanshu kumar",
+                specialty: "Pediatrician",
+                experience: "10+ years",
+                image: "divyanshu.png",
+                available: true
+            }
+        ];
+
+        // Testimonials data
+        const testimonials = [
+            {
+                name: "abdullah ansari",
+                location: "Bihar",
+                text: "Excellent care and treatment. The doctors are very professional and supportive.",
+                image: "abdullah.jpeg"
+            },
+            {
+                name: "priyanshu kumar",
+                location: "Bihar",
+                text: "Best hospital in town. Advanced facilities and caring staff.",
+                image: "priyanshu.png"
+            },
+            {
+                name: "manjeet kumar",
+                location: "Bihar",
+                text: "Quick response in emergency. Saved my father's life. Forever grateful.",
+                image: "manjeet.png"
+            }
+        ];
+
+        // Load doctors
+        function loadDoctors() {
+            const doctorsList = document.getElementById('doctorsList');
+            doctorsList.innerHTML = doctors.map(doctor => `
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="${doctor.image}" alt="${doctor.name}">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>${doctor.name}</h3>
+                        <div class="specialty">${doctor.specialty}</div>
+                        <p>Experience: ${doctor.experience}</p>
+                        <button class="book-btn" onclick="openModal('${doctor.name}')">Book Appointment</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load testimonials
+        function loadTestimonials() {
+            const testimonialsList = document.getElementById('testimonialsList');
+            testimonialsList.innerHTML = testimonials.map(t => `
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"${t.text}"</p>
+                    <div class="patient-info">
+                        <div class="patient-image">
+                            <img src="${t.image}" alt="${t.name}">
+                        </div>
+                        <div>
+                            <div class="patient-name">${t.name}</div>
+                            <div class="patient-location">${t.location}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load doctor options in modal
+        function loadDoctorOptions() {
+            const doctorSelect = document.getElementById('doctorSelect');
+            doctorSelect.innerHTML = '<option value="">Choose a doctor</option>' + 
+                doctors.map(doctor => `<option value="${doctor.name}">${doctor.name} - ${doctor.specialty}</option>`).join('');
+        }
+
+        // Modal functions
+        function openModal(doctorName = '') {
+            const modal = document.getElementById('appointmentModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const doctorSelect = document.getElementById('doctorSelect');
+            
+            modal.classList.add('active');
+            
+            if (doctorName) {
+                modalTitle.textContent = `Book Appointment with ${doctorName}`;
+                // Set the doctor in dropdown
+                Array.from(doctorSelect.options).forEach(option => {
+                    if (option.value === doctorName) {
+                        option.selected = true;
+                    }
+                });
+            } else {
+                modalTitle.textContent = 'Book Appointment';
+            }
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('appointmentModal');
+            modal.classList.remove('active');
+            document.getElementById('appointmentForm').reset();
+        }
+
+        // Book service function
+        function bookService(serviceName) {
+            openModal();
+            // You can set service in symptoms or add a service field
+            document.getElementById('symptoms').value = `Interested in: ${serviceName}`;
+        }
+
+        // Form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                patientName: document.getElementById('patientName').value,
+                patientEmail: document.getElementById('patientEmail').value,
+                patientPhone: document.getElementById('patientPhone').value,
+                doctor: document.getElementById('doctorSelect').value,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                symptoms: document.getElementById('symptoms').value
+            };
+            
+            // Validate form
+            if (!formData.patientName || !formData.patientEmail || !formData.patientPhone || !formData.doctor || !formData.date || !formData.time) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Show success message (in real app, send to server)
+            alert(`Appointment booked successfully!\n\nDetails:\nDoctor: ${formData.doctor}\nDate: ${formData.date}\nTime: ${formData.time}`);
+            
+            // Close modal and reset form
+            closeModal();
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize
+        loadDoctors();
+        loadTestimonials();
+        loadDoctorOptions();
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('appointmentModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
